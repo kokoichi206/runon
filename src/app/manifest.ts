@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "runon — 走るための周回路とトレーニング計画",
     short_name: "runon",
     description:
-      "目標距離のループコースを地図生成し、レースまでのトレーニング計画を立てる。OpenStreetMap ベースでキー不要。",
+      "OpenStreetMap の道路データから目標距離のループコースを生成し、レースまでのトレーニング計画を立てる。",
     lang: "ja",
     start_url: "/",
     scope: "/",
