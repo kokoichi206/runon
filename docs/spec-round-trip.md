@@ -38,14 +38,14 @@
 - **APIキー不要**。OSM の利用エチケットに従い `User-Agent` を必ず付与する（既定値 `fixed-length-round-trip/0.1 (https://github.com/kokoichi206/til; til research demo)`）。
 - ライセンス: **ODbL**。計算・派生データ生成・キャッシュが許容される。レスポンスの `attribution` フィールドに `© OpenStreetMap contributors (ODbL)`（`compute-round-trips.ts` の `ATTRIBUTION`）を含める。
 
-### 描画用データ（地図タイル）: OSM ラスタータイル
+### 描画用データ（地図タイル）
 
-- `src/client/lib/map-style.ts` の `osmRasterStyle` が `https://tile.openstreetmap.org/{z}/{x}/{y}.png` を使用（MapLibre GL JS、キー不要）。
+- `src/client/lib/map-style.ts` の `mapStyle` が MapLibre GL JS に渡す背景地図を選ぶ。通常地図には CARTO の `light_all` / `dark_all` を使い、[ブラウザ公開用キー](../README.md#地図の-api-キー) をタイル URL の `key` に指定する。衛星写真には Esri World Imagery を使う。
 
 ### Google Maps を計算に使わない理由（結論）
 
 - **計算用途には使用不可**: Google Maps Platform ToS（3.2.3）は Google のデータから独自の経路グラフ/データセットを作成・キャッシュすることを禁止しているため、カスタム経路アルゴリズムの計算データ源にできない。
-- **描画専用なら可能だが採用しない**: 描画自体は可能だが、課金アカウントと API キーが必須。本実装は無料・キー不要を優先し OSM を採用。Google Maps 風の見た目にしたい場合は `src/client/lib/map-style.ts` の差し替えのみで対応できる設計（描画層は抽象化済み）。
+- **描画専用なら可能だが採用しない**: Google Maps での描画には課金アカウントと API キーが必要。
 
 ---
 
@@ -289,7 +289,7 @@ Overpass の `429`/`504` は `overpass.ts` で「混雑」メッセージの `Er
 - **Overpass フェアユース**: 公開 Overpass はフェアユース制限（おおむね 1 万クエリ/日、1GB/日、`User-Agent` 必須）。多用時は自前インスタンス（`OVERPASS_ENDPOINT`）推奨。本実装は 1 リクエスト = 1 Overpass クエリ、キャッシュ無し。
 - **計算時間の目安**: 取得 + 探索で数秒（`maxDuration = 60`）。東京中心 2.5km で約 8〜10 秒、うち Overpass 1.5〜3 秒（README 記載の実測目安）。`targetMeters` が大きいほど取得半径・グラフ・探索が重くなる。
 - **取得半径の上限**: `fetchRadiusMeters` は 15km で頭打ち。これより遠方の道路は取得されないため、極端に大きい `targetMeters`（例: 25km）では到達圏が取得範囲に収まらず候補品質が落ちうる。
-- **OSM タイルは開発用途**: `map-style.ts` の OSM ラスタータイルは開発・デモ向け。本番は OSM タイル利用ポリシーに従い独自/商用タイルへ差し替える（描画層は抽象化済み）。
+- 通常地図には [CARTO の利用条件](https://carto.com/legal/basemap-terms/) に従い、OpenStreetMap と CARTO の帰属を表示する。
 - **profile=walk と bike の差は「通行可否」と「一方通行」のみ**:
   - 通行可否: `walk` は `foot!=no`、`bike` は `bicycle!=no` かつ `steps|footway|pedestrian` を除外。
   - 一方通行: `walk` は全弧双方向（歩行者は `oneway` を無視）、`bike` は `oneway`/`oneway:bicycle`/`roundabout` を解釈し有向弧を張る。
