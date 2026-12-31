@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: "%s — runon",
   },
   description:
-    "目標距離のループコースを地図生成し、レースまでのトレーニング計画を立てるランナー向けアプリ。OpenStreetMap ベースでキー不要・無料。",
+    "OpenStreetMap の道路データから目標距離のループコースを生成し、レースまでのトレーニング計画を立てるランナー向けアプリ。",
   keywords: [
     "ランニング",
     "周回路",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     siteName: "runon",
     title: "runon — 走るための周回路とトレーニング計画",
     description:
-      "目標距離のループコースを地図生成し、レースまでの計画を立てる。OpenStreetMap ベースでキー不要。",
+      "OpenStreetMap の道路データから目標距離のループコースを生成し、レースまでの計画を立てる。",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "runon" }],
   },
   twitter: {

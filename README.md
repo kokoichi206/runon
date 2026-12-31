@@ -2,7 +2,7 @@
 
 **走るための周回路とトレーニング計画**を1つにしたランナー向け Web アプリ。
 目標距離のループコースを地図から生成し、レースまでの練習メニューを自動で組み立てる。
-計算は自前（OpenStreetMap + アルゴリズム）、描画は MapLibre、保存はブラウザ。**API キー不要・無料**。
+計算は自前（OpenStreetMap + アルゴリズム）、描画は MapLibre、保存はブラウザ。通常地図の表示には CARTO Basemaps の API キーが必要です。
 
 - ダーク / ライトのテーマ切替（system / light / dark、地図タイルも連動）
 - スマホ最適化（ボトムシート UI・safe-area 対応・PWA インストール可）
@@ -35,17 +35,16 @@
   `<html data-theme="dark|light">` の切替で値が入れ替わる（`dark:` を撒かない方式）。
 - テーマ選択（system/light/dark）は `localStorage` に保存し、OS 設定にも追従。
   初回描画前に `<head>` の同期スクリプトで `data-theme` を確定してチラつきを防ぐ。
-- 地図は **CARTO** の `light_all` / `dark_all` ラスタータイルをテーマ連動で切替（キー不要・要 attribution）。
+- 地図は **CARTO** の `light_all` / `dark_all` ラスタータイルをテーマに合わせて切り替え、衛星写真は Esri World Imagery を使用。
   ルート/マーカー色は `src/client/lib/map-style.ts` の `MAP_COLORS` で管理。
 
 ブランド検討時の比較モックは `design/branding/`（`index.html` を開くと 5 案を並べて確認できる）。
 
-## 必要なキー: なし
+## 地図の API キー
 
-- **道路データ**: OpenStreetMap Overpass API（キー不要）
-- **地図タイル**: MapLibre GL JS + CARTO ラスタータイル（キー不要・要 attribution）
+[CARTO Basemaps](https://carto.com/basemaps/apikey/) のブラウザ公開用キーを `.env.local` の `NEXT_PUBLIC_CARTO_BASEMAPS_KEY` に設定し、開発サーバーを再起動してください。本番ではビルド時に設定し、変更時は再ビルドしてください。キーはブラウザから見えるため、秘密鍵は使わず、利用サイトを制限してください。ローカル用と公開サイト用のホスト制限には別々のキーが必要です。
 
-別タイル（独自/商用/Google）へ替えたい場合は `src/client/lib/map-style.ts` のみ差し替えればよい設計。
+未設定時はキーを付けずにリクエストするため、通常地図には [CARTO の警告画像](https://docs.carto.com/faqs/carto-basemaps) が表示されます。衛星写真と経路計算用の OpenStreetMap Overpass API にはこのキーを送りません。
 
 ## アルゴリズム（論文の KRT 問題）
 

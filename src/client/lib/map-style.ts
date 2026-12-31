@@ -1,13 +1,9 @@
 import type { StyleSpecification } from "maplibre-gl";
 
 import type { ResolvedTheme } from "@/client/lib/theme";
+import { getCartoBasemapsKey } from "@/shared/env/client-env";
 
-/**
- * キー不要の MapLibre スタイル（CARTO ラスタータイル）。
- * テーマに応じて light_all / dark_all を切り替える。CARTO Basemaps は無料・キー不要だが
- * 帰属表記（OpenStreetMap + CARTO）が必須。本番で多用する場合は CARTO の利用規約を確認すること。
- * 別タイル（独自/商用/Google）へ替えたい場合はこのファイルだけ差し替えればよい設計。
- */
+// CARTO Basemaps は OpenStreetMap と CARTO の両方の帰属表記が必要。
 const CARTO_ATTRIBUTION =
   '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>';
 
@@ -15,8 +11,13 @@ const CARTO_ATTRIBUTION =
 const ESRI_IMAGERY_ATTRIBUTION =
   'Imagery © <a href="https://www.esri.com" target="_blank" rel="noopener">Esri</a>, Maxar, Earthstar Geographics';
 
-const cartoTiles = (variant: "light_all" | "dark_all"): string[] =>
-  ["a", "b", "c", "d"].map((s) => `https://${s}.basemaps.cartocdn.com/${variant}/{z}/{x}/{y}.png`);
+const cartoTiles = (variant: "light_all" | "dark_all"): string[] => {
+  const key = getCartoBasemapsKey();
+  const query = key ? `?key=${encodeURIComponent(key)}` : "";
+  return ["a", "b", "c", "d"].map(
+    (s) => `https://${s}.basemaps.cartocdn.com/${variant}/{z}/{x}/{y}.png${query}`
+  );
+};
 
 /**
  * ベースマップの種類。map=テーマ連動の地図、satellite=衛星写真。
