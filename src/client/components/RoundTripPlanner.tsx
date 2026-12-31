@@ -483,7 +483,7 @@ export const RoundTripPlanner = (): React.JSX.Element => {
       <aside
         ref={sheetRef}
         data-snap={snap}
-        className="absolute inset-x-0 bottom-0 z-10 order-2 flex max-h-[88dvh] flex-col rounded-t-2xl border-t border-border bg-surface shadow-[0_-8px_30px_rgb(0_0_0/0.25)] transition-transform duration-300 ease-out will-change-transform motion-reduce:transition-none md:static md:order-1 md:max-h-none md:w-[380px] md:rounded-none md:border-t-0 md:border-r md:shadow-none md:transform-none"
+        className="absolute inset-x-0 bottom-0 z-10 order-2 flex max-h-[min(88dvh,calc(100%-3.25rem))] flex-col rounded-t-2xl border-t border-border bg-surface shadow-[0_-8px_30px_rgb(0_0_0/0.25)] transition-transform duration-300 ease-out will-change-transform motion-reduce:transition-none md:static md:order-1 md:max-h-none md:w-[380px] md:rounded-none md:border-t-0 md:border-r md:shadow-none md:transform-none"
         style={{
           paddingBottom: "env(safe-area-inset-bottom)",
           ...(sheetTranslate !== null
@@ -665,27 +665,6 @@ export const RoundTripPlanner = (): React.JSX.Element => {
             >
               {state.status === "loading" ? "計算中…（数秒）" : "コースを計算"}
             </button>
-
-            <p className="text-[10px] text-faint">
-              地図: ©{" "}
-              <a
-                href="https://www.openstreetmap.org/copyright"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-fg"
-              >
-                OpenStreetMap
-              </a>{" "}
-              · ©{" "}
-              <a
-                href="https://carto.com/attributions"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-fg"
-              >
-                CARTO
-              </a>
-            </p>
           </section>
 
           {state.status === "error" && (

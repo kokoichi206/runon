@@ -225,7 +225,7 @@
     background-color: var(--faint);
   }
 
-  /* MapLibre のコントロール/帰属をテーマに馴染ませる（ダーク時に白浮きしない）。 */
+  /* ダーク時に MapLibre のコントロールが白浮きしないようにする。 */
   [data-theme="dark"] .maplibregl-ctrl-group {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -236,17 +236,37 @@
   [data-theme="dark"] .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
     filter: invert(1) hue-rotate(180deg) brightness(1.1);
   }
-  [data-theme="dark"] .maplibregl-ctrl-attrib {
-    background: rgb(20 24 29 / 0.8);
-    color: var(--muted);
-  }
-  [data-theme="dark"] .maplibregl-ctrl-attrib a {
-    color: var(--accent-soft-fg);
-  }
 
   @media (prefers-reduced-motion: reduce) {
     body {
       transition: none;
     }
+  }
+}
+
+/* MapLibre の標準スタイルはカスケードレイヤー外で読み込まれる。 */
+.maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib {
+  background: var(--surface);
+  color: var(--muted);
+}
+.maplibregl-map .maplibregl-ctrl-attrib a {
+  color: var(--accent-soft-fg);
+}
+
+/* 下端は設定パネルを閉じてもハンドルで隠れるため、上部の地図切替とズームの間に置く。 */
+@media (width < 48rem) {
+  .maplibregl-map .maplibregl-ctrl-bottom-right {
+    inset: 0.5rem 3rem auto 5.5rem;
+    display: flex;
+    min-height: 2.25rem;
+    align-items: center;
+    justify-content: center;
+  }
+  .maplibregl-map .maplibregl-ctrl-attrib {
+    border-radius: 4px;
+    font-size: 11px;
+    line-height: 16px;
+    text-align: center;
+    text-wrap: balance;
   }
 }

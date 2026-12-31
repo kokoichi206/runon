@@ -289,7 +289,7 @@ Overpass の `429`/`504` は `overpass.ts` で「混雑」メッセージの `Er
 - **Overpass フェアユース**: 公開 Overpass はフェアユース制限（おおむね 1 万クエリ/日、1GB/日、`User-Agent` 必須）。多用時は自前インスタンス（`OVERPASS_ENDPOINT`）推奨。本実装は 1 リクエスト = 1 Overpass クエリ、キャッシュ無し。
 - **計算時間の目安**: 取得 + 探索で数秒（`maxDuration = 60`）。東京中心 2.5km で約 8〜10 秒、うち Overpass 1.5〜3 秒（README 記載の実測目安）。`targetMeters` が大きいほど取得半径・グラフ・探索が重くなる。
 - **取得半径の上限**: `fetchRadiusMeters` は 15km で頭打ち。これより遠方の道路は取得されないため、極端に大きい `targetMeters`（例: 25km）では到達圏が取得範囲に収まらず候補品質が落ちうる。
-- 通常地図には [CARTO の利用条件](https://carto.com/legal/basemap-terms/) に従い、OpenStreetMap と CARTO の帰属を表示する。
+- 通常地図には [CARTO の利用条件](https://carto.com/legal/basemap-terms/) に従い、OpenStreetMap と CARTO の帰属をリンク付きで常時表示する。モバイルでは設定パネルに隠れないよう地図上部に配置し、衛星写真に切り替えると提供元の表記も切り替える。
 - **profile=walk と bike の差は「通行可否」と「一方通行」のみ**:
   - 通行可否: `walk` は `foot!=no`、`bike` は `bicycle!=no` かつ `steps|footway|pedestrian` を除外。
   - 一方通行: `walk` は全弧双方向（歩行者は `oneway` を無視）、`bike` は `oneway`/`oneway:bicycle`/`roundabout` を解釈し有向弧を張る。

@@ -251,8 +251,10 @@ export default function MapView({
       style: mapStyle(themeRef.current, basemapRef.current),
       center: start ?? DEFAULT_CENTER,
       zoom: 14,
-      // 既定（auto）: 狭幅では "i" ボタンに折りたたみ、広幅では帰属を展開表示。
-      attributionControl: {},
+      // 地図を操作した後も提供元の帰属表示を維持する。
+      attributionControl: {
+        compact: false,
+      },
     });
     mapRef.current = map;
     map.addControl(new maplibregl.NavigationControl({}), "top-right");
